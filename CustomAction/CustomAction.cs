@@ -1,6 +1,15 @@
+using System;
+using System.IO;
+using System.Windows.Forms;
+using System.Windows.Ink;
+//23/7/24
+//using Microsoft.Deployment.WindowsInstaller;
+using WixToolset.Dtf.WindowsInstaller;
+
+//aggiunto 23/7/24 rompe x environment
 namespace CustomAction
 {
-	public class CustomActions
+	public class CustomActions : Attribute//23/7/24
 	{
 		public static string commonAppData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
 		public static string filepath_orig = commonAppData + @"\Autodesk\Revit\Addins\_anno_\P3Ribbon.addin";
@@ -23,7 +32,7 @@ namespace CustomAction
 			string percorsodll = session["INSTALLFOLDER"] + "P3Ribbon_2025.dll";
 #elif (Rel_21_24 || DEBUG)
 			//dovrei sistemare questa key..non capisco da dove venga?
-			string percorsodll = session["INSTALLFOLDER"]+"P3Ribbon_2021-24.dll";
+			string percorsodll = session["INSTALLFOLDER"] + "P3Ribbon_2021-24.dll";
 			//string input = session["V2021"];
 #else
 			string percorsodll = session["INSTALLFOLDER"] + "P3Ribbon_2019-20.dll";
