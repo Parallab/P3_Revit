@@ -2,6 +2,7 @@
 	<!--Sdk="WixToolset.Sdk/5.0.0" >-->
 	<!--Sdk="Microsoft.NET.Sdk" prima era così-->
 	<PropertyGroup>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<TargetFramework>net8.0-windows</TargetFramework>
 		<!--<Platform Condition=" '$(Platform)' == '' ">x86</Platform>-->
 		<OutputType>Library</OutputType>
