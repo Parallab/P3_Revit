@@ -12,6 +12,8 @@
 	<PropertyGroup>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<Configurations>Debug;Rel_19_20;Rel_21_24;Rel_25</Configurations>
+		<!--<PlatformTarget>x86</PlatformTarget>-->
+		<!--provo a rimettere x86 per problemi con product.wxs per la destinazione dei file (program files 86?)-->
 		<PlatformTarget>x64</PlatformTarget>
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
