@@ -3,7 +3,9 @@
 	<!--Sdk="Microsoft.NET.Sdk" prima era così-->
 	<PropertyGroup>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-		<TargetFramework>net8.0-windows</TargetFramework>
+		<!--<TargetFrameworks>netstandard2.0;net48</TargetFrameworks>-->
+		<TargetFramework>net48</TargetFramework>
+			<!--<TargetFramework>net8.0-windows</TargetFramework>-->
 		<!--<Platform Condition=" '$(Platform)' == '' ">x86</Platform>-->
 		<OutputType>Library</OutputType>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
@@ -14,23 +16,24 @@
 		<PlatformTarget>x64</PlatformTarget>
 		<WixCATargetsImported>true</WixCATargetsImported>
 	</PropertyGroup>
+	
 
-	
-	
+
+
 	<PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
-		<OutputPath>.\</OutputPath>
+		<!--<OutputPath>.\</OutputPath>-->
 		<WarningLevel>3</WarningLevel>
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(Configuration)' == 'Rel_19_20' ">
-		<OutputPath>.\</OutputPath>
+		<!--<OutputPath>.\</OutputPath>-->
 		<DefineConstants>Rel_19_20</DefineConstants>
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(Configuration)' == 'Rel_21_24' ">
-		<OutputPath>.\</OutputPath>
+		<!--<OutputPath>.\</OutputPath>-->
 		<DefineConstants>Rel_21_24</DefineConstants>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)' == 'Rel_25'">
-		<OutputPath>.\</OutputPath>
+		<!--<OutputPath>.\</OutputPath>-->
 		<DefineConstants>Rel_25</DefineConstants>
 	</PropertyGroup>
 	
@@ -82,8 +85,40 @@
 		<PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
 		<PackageReference Include="EntityFramework" Version="6.4.4" />
 		<PackageReference Include="WixToolset.Dtf.CustomAction" Version="5.0.1" />
-		<PackageReference Include="WixToolset.Dtf.WindowsInstaller" Version="5.0.1" />
+		<PackageReference Include="WixToolset.Dtf.WindowsInstaller" Version="5.0.1">
+		  <PrivateAssets>ALL</PrivateAssets>
+		</PackageReference>
 	</ItemGroup>
+	<ItemGroup>
+	  <Reference Include="WixToolset.Dtf.WindowsInstaller">
+	    <HintPath>C:\Users\XPS_00\.nuget\packages\wixtoolset.dtf.windowsinstaller\5.0.1\lib\netstandard2.0\WixToolset.Dtf.WindowsInstaller.dll</HintPath>
+	    <Private>True</Private>
+	  </Reference>
+	</ItemGroup>
+
+	<!--<ItemGroup>
+		<Reference Include="WixToolset.Dtf.WindowsInstaller">
+			<HintPath>$(NuGetPackageRoot)wixtoolset.dtf.windowsinstaller\5.0.1\lib\netstandard2.0\WixToolset.Dtf.WindowsInstaller.dll</HintPath>
+			<Private>true</Private>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			--><!-- Ensure Copy Local --><!--
+		</Reference>
+	</ItemGroup>-->
+
+	<!--<ItemGroup>
+		<None Update="C:\Users\XPS_00\.nuget\packages\wixtoolset.dtf.windowsinstaller\5.0.1%">
+			<Private>True</Private>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>-->
+	
+	<ItemGroup>
+		<None Update="C:\Users\XPS_00\.nuget\packages\wixtoolset.dtf.windowsinstaller\5.0.1">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+	
+	
 	<!--<PropertyGroup>
 		<WixTargetsPath Condition="'$(WixTargetsPath)' == ''">C:\Program Files (x86)\WiX Toolset v5\Wix.targets</WixTargetsPath>
 	</PropertyGroup>

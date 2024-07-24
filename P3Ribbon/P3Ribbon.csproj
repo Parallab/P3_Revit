@@ -525,20 +525,20 @@
 			echo tot : $(SolutionDir)$(AssemblyName)\$(OutputPath)\
 
 			::test per debuggare..
-			if "$(Configuration)" == "Rel_25" (
+			::if "$(Configuration)" == "Rel_25" (
 			::call "L:\20041_P3 Plugin\0_Digitalizzazione\P3_Addin\WIP\P3Plugin\temp sposta debug_r25.bat"
-			echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2025.dll"
-			)
+			::echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2025.dll"
+			::)
 			
-			if "$(Configuration)" == "Rel_21_24" (
-			echo test rel_21_24
-			echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2021-24.dll"
-			)
+			::if "$(Configuration)" == "Rel_21_24" (
+			::echo test rel_21_24
+			::echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2021-24.dll"
+			::)
 			
-			if "$(Configuration)" == "Rel_19_20" (
-			echo test rel_19_20
-			echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2019-20.dll"
-			)
+			::if "$(Configuration)" == "Rel_19_20" (
+			::echo test rel_19_20
+			::echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2019-20.dll"
+			::)
 			
 
 			::if "$(Configuration)" == "Debug_24" (

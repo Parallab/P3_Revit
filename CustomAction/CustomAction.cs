@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using System.Windows.Forms;
-using System.Windows.Ink;
+//using System.Windows.Ink;
 //23/7/24
 //using Microsoft.Deployment.WindowsInstaller;
 using WixToolset.Dtf.WindowsInstaller;
