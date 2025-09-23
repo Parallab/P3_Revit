@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Windows.Forms;
 
 namespace P3Ribbon.Scripts
 {
@@ -367,8 +368,17 @@ namespace P3Ribbon.Scripts
 		{
 			sb_log.AppendLine(Resources.Lang.lang.log_Staffaggio_Vista3D1 +
 				 Resources.Lang.lang.log_Staffaggio_Vista3D2);
+            View3D view3D = null;
+
+			//23/9/25
+            if (doc.ActiveView is View3D)
+			{
+                view3D = doc.ActiveView as View3D;
+                sb_log.AppendLine(doc.ActiveView.Name);
+                return view3D;
+            }
+			
 			IList<Element> views3d = new FilteredElementCollector(doc).OfClass(typeof(View3D)).ToElements();
-			View3D view3D = null;
 			foreach (View3D view in views3d)
 			{
 				if (view.IsTemplate == false)

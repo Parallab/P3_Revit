@@ -22,21 +22,24 @@
 		<!--<Platforms>x86;x64</Platforms>-->
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(Configuration)' == 'Rel_19_20' ">
-		<OutputPath>bin\Rel_19_20\</OutputPath>
+		<!--<OutputPath>bin\Rel_19_20\</OutputPath>-->
+		<OutputPath>OUTPUT</OutputPath>
 	</PropertyGroup>
 	<!--<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Rel_19_20|x86' ">
 		<OutputPath>bin\Rel_19_20\</OutputPath>
 		<VerboseOutput>True</VerboseOutput>
 	</PropertyGroup>-->
 	<PropertyGroup Condition=" '$(Configuration)' == 'Rel_21_24' ">
-		<OutputPath>bin\Rel_21_24\</OutputPath>
+		<!--<OutputPath>bin\Rel_21_24\</OutputPath>-->
+		<OutputPath>OUTPUT</OutputPath>
 	</PropertyGroup>
 	<!--<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Rel_21_24|x86' ">
 		<OutputPath>bin\Rel_21_24\</OutputPath>
 	</PropertyGroup>-->
 	<!-- 2024/07/03 -->
 	<PropertyGroup Condition=" '$(Configuration)' == 'Rel_25' ">
-		<OutputPath>bin\Rel_25\</OutputPath>
+		<!--<OutputPath>bin\Rel_25\</OutputPath>-->
+		<OutputPath>OUTPUT</OutputPath>
 	</PropertyGroup>
 	<!--<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Rel_25|x86' ">
 		<OutputPath>bin\Rel_25\</OutputPath>

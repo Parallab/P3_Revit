@@ -37,7 +37,7 @@
 		<Button x:Name="buttScegliMateriale" Content="{x:Static language:lang.bottScegliMateriale}" Grid.Column="6" Margin="3,2,3,0" Grid.Row="5" Click="wpfBottScegliMateriale_Click" BorderBrush="White" Background="#FFD7E2E6" FontFamily="Verdana" Height="28" VerticalAlignment="Top"/>
 
 		<Border Grid.Column="0" Grid.Row="0" Background="#FF81B2BF"  Margin="5">
-			<Image Margin="3,3,2,0" Grid.Column="0" Grid.Row="0" Source="/P3Ribbon;component/Resources/Code 803 - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,2,0" Grid.Column="0" Grid.Row="0" Source="/P3Ribbon;component/Resources/Icons/Code 803 - 3D insulated.png" OpacityMask="#FF57839C"
 			 RenderOptions.BitmapScalingMode="HighQuality"  />
 		</Border>
 		<Border Grid.Column="0" Grid.Row="1"  BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -45,7 +45,7 @@
 		</Border>
 
 		<Border Grid.Column="1" Grid.Row="0" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,0,0" Grid.Column="4" Grid.Row="0" Source="/P3Ribbon;component/Resources/Code zzz - 3D.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,0,0" Grid.Column="4" Grid.Row="0" Source="/P3Ribbon;component/Resources/Icons/Code zzz - 3D.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border Grid.Column="1" Grid.Row="1"  BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -53,7 +53,7 @@
 		</Border>
 
 		<Border Grid.Column="2" Grid.Row="0" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,0,0" Grid.Column="1" Grid.Row="0" Source="/P3Ribbon;component/Resources/Code 827 - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,0,0" Grid.Column="1" Grid.Row="0" Source="/P3Ribbon;component/Resources/Icons/Code 827 - 3D insulated.png" OpacityMask="#FF57839C"
 			 RenderOptions.BitmapScalingMode="HighQuality"  />
 		</Border>
 		<Border Grid.Column="2" Grid.Row="1"  BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -62,7 +62,7 @@
 
 		
 		<Border Grid.Column="3" Grid.Row="0" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,0,0" Grid.Column="2" Grid.Row="0" Source="/P3Ribbon;component/Resources/Code 854 - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,0,0" Grid.Column="2" Grid.Row="0" Source="/P3Ribbon;component/Resources/Icons/Code 854 - 3D insulated.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border Grid.Column="3" Grid.Row="1"  BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -71,7 +71,7 @@
 
 		
 		<Border Grid.Column="4" Grid.Row="0" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,0,0" Grid.Column="3" Grid.Row="0" Source="/P3Ribbon;component/Resources/Code 853 - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,0,0" Grid.Column="3" Grid.Row="0" Source="/P3Ribbon;component/Resources/Icons/Code 853 - 3D insulated.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border Grid.Column="4" Grid.Row="1"  BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -79,7 +79,7 @@
 		</Border>
 
 		<Border Grid.Column="5" Grid.Row="0" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,0,0" Grid.Column="3" Grid.Row="0" Source="/P3Ribbon;component/Resources/Code www - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,0,0" Grid.Column="3" Grid.Row="0" Source="/P3Ribbon;component/Resources/Icons/Code www - 3D insulated.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border  Grid.Column="5" Grid.Row="1" BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -87,7 +87,7 @@
 		</Border>
 
 		<Border Grid.Column="6" Grid.Row="0" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,0,0" Grid.Column="3" Grid.Row="0" Source="/P3Ribbon;component/Resources/Code 852 - 3D insulated plenum.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,0,0" Grid.Column="3" Grid.Row="0" Source="/P3Ribbon;component/Resources/Icons/Code 852 - 3D insulated plenum.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border  Grid.Column="6" Grid.Row="1" BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -98,7 +98,7 @@
 		<!--seconda riga-->
 
 		<Border Grid.Column="0" Grid.Row="2" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,2,0" Grid.Column="0" Grid.Row="2" Source="/P3Ribbon;component/Resources/Code 802 - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,2,0" Grid.Column="0" Grid.Row="2" Source="/P3Ribbon;component/Resources/Icons/Code 802 - 3D insulated.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border Grid.Column="0" Grid.Row="3"  BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -106,7 +106,7 @@
 		</Border>
 
 		<Border Grid.Column="1" Grid.Row="2" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,0,0.2" Grid.Column="3" Grid.Row="2" Source="/P3Ribbon;component/Resources/Code yyy - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,0,0.2" Grid.Column="3" Grid.Row="2" Source="/P3Ribbon;component/Resources/Icons/Code yyy - 3D insulated.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border Grid.Column="1" Grid.Row="3"  BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -114,7 +114,7 @@
 		</Border>
 
 		<Border Grid.Column="2" Grid.Row="2" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,0,0.2" Grid.Column="3" Grid.Row="2" Source="/P3Ribbon;component/Resources/Code xxx - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,0,0.2" Grid.Column="3" Grid.Row="2" Source="/P3Ribbon;component/Resources/Icons/Code xxx - 3D insulated.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border Grid.Column="2" Grid.Row="3"  BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -122,7 +122,7 @@
 		</Border>
 
 		<Border Grid.Column="3" Grid.Row="2" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,0,0.2" Grid.Column="3" Grid.Row="2" Source="/P3Ribbon;component/Resources/Code vvv - 3D insulated cross.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,0,0.2" Grid.Column="3" Grid.Row="2" Source="/P3Ribbon;component/Resources/Icons/Code vvv - 3D insulated cross.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border Grid.Column="3" Grid.Row="3"  BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -130,7 +130,7 @@
 		</Border>
 
 		<Border Grid.Column="4" Grid.Row="2" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,3,0" Grid.Column="1" Grid.Row="2" Source="/P3Ribbon;component/Resources/Code 804 - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,3,0" Grid.Column="1" Grid.Row="2" Source="/P3Ribbon;component/Resources/Icons/Code 804 - 3D insulated.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border Grid.Column="4" Grid.Row="3" BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >
@@ -138,7 +138,7 @@
 		</Border>
 
 		<Border Grid.Column="5" Grid.Row="2" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,2,2" Grid.Column="2" Grid.Row="2" Source="/P3Ribbon;component/Resources/Code 847 - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,2,2" Grid.Column="2" Grid.Row="2" Source="/P3Ribbon;component/Resources/Icons/Code 847 - 3D insulated.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
 				<!--<Image.RenderTransform>
 					<TransformGroup>
@@ -157,7 +157,7 @@
 		
 
 		<Border Grid.Column="6" Grid.Row="2" Background="#FF81B2BF"  Margin="5" >
-			<Image Margin="3,3,0,0.2" Grid.Column="3" Grid.Row="2" Source="/P3Ribbon;component/Resources/Code 843 - 3D insulated.png" OpacityMask="#FF57839C"
+			<Image Margin="3,3,0,0.2" Grid.Column="3" Grid.Row="2" Source="/P3Ribbon;component/Resources/Icons/Code 843 - 3D insulated.png" OpacityMask="#FF57839C"
 			   RenderOptions.BitmapScalingMode="HighQuality"/>
 		</Border>
 		<Border Grid.Column="6" Grid.Row="3"  BorderBrush="{x:Null}" Margin="5" Background="#C9D5EAEA" >

@@ -2,52 +2,84 @@
 	<?define P3Ribbon_TargetDir=$(var.P3Ribbon.TargetDir)?>
 	<!--<?define Vers=$(var.P3Ribbon.AssemblyVersion)?>-->
 
+
+	<!--provo ad aumentare il productid mantenendo upgradecode...ma ho dei seri dubbi a riguardo-->
+	<!--provo anche a cambiare upgradecode per ciascuna realase-->
+	<!--e difatti se cambio productcode aggiunge una nuova riga..-->
 	<?if $(var.Configuration) = Rel_25 ?>
 	<?define ProductName = "P3ductbim 2025" ?>
+	<!--4.0.0.0-->
 	<?define ProductId = "854B3026-E06C-499F-ACE8-5CFC7175D6BE" ?>
+	<!--4.0.1.0 test-->
+	<!--<?define ProductId = "854B3026-E06C-499F-ACE8-5CFC7175D6BF" ?>-->
+	<!--<?define UpgradeCode = "0172C0FB-2D98-4745-9A73-C96990538A79" ?>-->
 
 	<?elseif $(var.Configuration) = Rel_21_24 ?>
 	<?define ProductName = "P3ductbim 2021-24" ?>
+	<!--4.0.0.0-->
 	<?define ProductId = "437FA977-96B5-4E68-94D9-561A58694446" ?>
+	<!--4.0.1.0 test-->
+	<!--<?define ProductId = "437FA977-96B5-4E68-94D9-561A58694447" ?>-->
+	<?define UpgradeCode = "0172C0FB-2D98-4745-9A73-C96990538A80" ?>
 
 	<?elseif $(var.Configuration) = Rel_19_20?>
 	<?define ProductName = "P3ductbim 2019-20" ?>
+	<!--4.0.0.0-->
 	<?define ProductId = "C6E65699-06A1-49D3-B1B6-800E53F68BD2" ?>
+	<!--4.0.1.0 test-->
+	<!--<?define ProductId = "C6E65699-06A1-49D3-B1B6-800E53F68BD3" ?>-->
+	<!--<?define UpgradeCode = "0172C0FB-2D98-4745-9A73-C96990538A81" ?>-->
 
 	<?endif?>
 
 	<!--<Product Id="*" Name="P3ductbim" Language="1033" Version="1.0.0.0" Manufacturer="P3" UpgradeCode="0172C0FB-2D98-4745-9A73-C96990538A79">
+	<Product Id="*" Name="$(var.ProductName)" Language="1033" Version="4.1.0.0" Manufacturer="P3" UpgradeCode="0172C0FB-2D98-4745-9A73-C96990538A79">
 	provo a togliere name per impostarlo dentro configurtaion, cambio anche l id che prima era generato random e forse faceva casino su installazioni applicazioni-->
-	<Package Name="$(var.ProductName)" Language="1033" Version="4.0.0.0" Manufacturer="P3" UpgradeCode="0172C0FB-2D98-4745-9A73-C96990538A79" InstallerVersion="200" ProductCode="$(var.ProductId)">
+	<!--potrei usare la versione del dll di p3ribbon ma dovrei esportarlo in txt e rimportalo...casino-->
 
-		
+
+	<Package Name="$(var.ProductName)"
+					 Language="1033"
+					 Version="4.0.1.0"
+					 Manufacturer="P3"
+					 InstallerVersion="500"
+					 UpgradeCode="0172C0FB-2D98-4745-9A73-C96990538A79"
+					 ProductCode="$(var.ProductId)">
+		<!--<Package Name="$(var.ProductName)" Language="1033" Version="4.1.0.0" Manufacturer="P3" UpgradeCode="0172C0FB-2D98-4745-9A73-C96990538A79" InstallerVersion="200" ProductCode="$(var.ProductId)">-->
+
+
 		<Icon Id="ductbim.ico" SourceFile="$(var.ProjectDir)\Images\ductbim.ico" />
+	<WixVariable Id="WixUIBannerBmp" Value="Images\20041_P3_Illustrator_TemplateBanner_Wizard.bmp" />
+	<WixVariable Id="WixUIDialogBmp" Value="Images\20041_P3_Illustrator_Template_Wqizard.bmp" />
 
-		<WixVariable Id="WixUIBannerBmp" Value="Images\20041_P3_Illustrator_TemplateBanner_Wizard.bmp" />
-		<WixVariable Id="WixUIDialogBmp" Value="Images\20041_P3_Illustrator_Template_Wqizard.bmp" />
+	<Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+	<ui:WixUI Id="WixUI_InstallDir" />
 
-		<Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+	<MajorUpgrade
+		AllowDowngrades="no"
+		DowngradeErrorMessage="A newer version of [ProductName] is already installed."
+		IgnoreRemoveFailure="yes"
+		AllowSameVersionUpgrades ="no"/> 
+		<!--ho provaito sia yues che no e non cambia niente, chiede sempre di disintallare-->
+		
+	<MediaTemplate EmbedCab="yes" />
+
+
+	<UI>
 		<ui:WixUI Id="WixUI_InstallDir" />
-		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
-		<MediaTemplate EmbedCab="yes" />
+		<Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="2" />
+		<Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" />
+	</UI>
 
-
-
-		<UI>
-			<ui:WixUI Id="WixUI_InstallDir" />
-			<Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="2" />
-			<Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" />
-		</UI>
-
-		<Feature Id="ProductFeature" Title="P3ductbim" Level="1">
-			<ComponentGroupRef Id="ProductComponents" />
-			<ComponentRef Id="ApplicationShortuct" />
-			<ComponentGroupRef Id="ApplicationProgramsFolder_files" />
-		</Feature>
-		<InstallExecuteSequence>
-			<Custom Action="ca_ManifestAddinScrivi" After="InstallFinalize" Condition="NOT Installed AND NOT REMOVE" />
-			<Custom Action="ca_ManifestAddinCancella" Before="RemoveFiles" Condition="(REMOVE~=&quot;ALL&quot;) AND (NOT UPGRADINGPRODUCTCODE)" />
-		</InstallExecuteSequence>
+	<Feature Id="ProductFeature" Title="P3ductbim" Level="1">
+		<ComponentGroupRef Id="ProductComponents" />
+		<ComponentRef Id="ApplicationShortuct" />
+		<ComponentGroupRef Id="ApplicationProgramsFolder_files" />
+	</Feature>
+	<InstallExecuteSequence>
+		<Custom Action="ca_ManifestAddinScrivi" After="InstallFinalize" Condition="NOT Installed AND NOT REMOVE" />
+		<Custom Action="ca_ManifestAddinCancella" Before="RemoveFiles" Condition="(REMOVE~=&quot;ALL&quot;) AND (NOT UPGRADINGPRODUCTCODE)" />
+	</InstallExecuteSequence>
 	</Package>
 	<!--https://codingbee.net/wix/wix-the-installation-sequence!-->
 	<!--https://wixtoolset.org/documentation/manual/v3/xsd/wix/majorupgrade.html-->
@@ -59,47 +91,47 @@
 
 
 	<Fragment>
-			<StandardDirectory Id="CommonAppDataFolder">
-				<Directory Id="Autodesk" Name="Autodesk">
-					<Directory Id="AutodekRevit" Name="Revit">
-						<Directory Id="AutodekRevitAddin" Name="Addins">
-							
-							<?if $(var.Configuration) = Rel_25?>
-							<Directory Id="Addins2024" Name="2025" />
-							
-							<?elseif $(var.Configuration) = Rel_21_24?>
-							<Directory Id="Addins2024" Name="2024" />
-							<Directory Id="Addins2023" Name="2023" />
-							<Directory Id="Addins2022" Name="2022" />
-							<Directory Id="Addins2021" Name="2021" />
-							
-							<?else?>
-							<Directory Id="Addins2020" Name="2020" />
-							<Directory Id="Addins2019" Name="2019" />
-							
-							<?endif?>
-						</Directory>
-					</Directory>
+		<StandardDirectory Id="CommonAppDataFolder">
+			<Directory Id="Autodesk" Name="Autodesk">
+				<Directory Id="AutodekRevit" Name="Revit">
+					<Directory Id="AutodekRevitAddin" Name="Addins">
 
+						<?if $(var.Configuration) = Rel_25?>
+						<Directory Id="Addins2024" Name="2025" />
+
+						<?elseif $(var.Configuration) = Rel_21_24?>
+						<Directory Id="Addins2024" Name="2024" />
+						<Directory Id="Addins2023" Name="2023" />
+						<Directory Id="Addins2022" Name="2022" />
+						<Directory Id="Addins2021" Name="2021" />
+
+						<?else?>
+						<Directory Id="Addins2020" Name="2020" />
+						<Directory Id="Addins2019" Name="2019" />
+
+						<?endif?>
+					</Directory>
 				</Directory>
-			</StandardDirectory>
-			<!--<StandardDirectory Id="ProgramFilesFolder"> questo è x86-->
-			<StandardDirectory Id="ProgramFiles64Folder">
-				<Directory Id="INSTALLFOLDER" Name="P3ductbim">
-					<Directory Id="en" Name="en" />
-					<Directory Id="P3_InstallerResources" Name="P3_InstallerResources" />
-					<!--<Directory Id="V2021" Name="V2021">
+
+			</Directory>
+		</StandardDirectory>
+		<!--<StandardDirectory Id="ProgramFilesFolder"> questo è x86-->
+		<StandardDirectory Id="ProgramFiles64Folder">
+			<Directory Id="INSTALLFOLDER" Name="P3ductbim">
+				<Directory Id="en" Name="en" />
+				<Directory Id="P3_InstallerResources" Name="P3_InstallerResources" />
+				<!--<Directory Id="V2021" Name="V2021">
 						<Directory Id="en_21" Name="en" />
 					</Directory>
 					<Directory Id="V2020" Name="V2020">
 						<Directory Id="en_20" Name="en" />
 					</Directory>-->
-				</Directory>
-			</StandardDirectory>
-			<StandardDirectory Id="ProgramMenuFolder">
-				<Directory Id="ApplicationProgramsFolder" Name="P3ductbim" />
-			</StandardDirectory>
-		</Fragment>
+			</Directory>
+		</StandardDirectory>
+		<StandardDirectory Id="ProgramMenuFolder">
+			<Directory Id="ApplicationProgramsFolder" Name="P3ductbim" />
+		</StandardDirectory>
+	</Fragment>
 
 
 	<Fragment>
