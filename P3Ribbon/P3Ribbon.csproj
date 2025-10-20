@@ -10,7 +10,7 @@
 		<OutputType>Library</OutputType>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<PlatformTarget>x64</PlatformTarget>
-		<Configurations>Debug;Release;Rel_19_20;Rel_21_24;Rel_25;Debug_25</Configurations>
+		<Configurations>Debug;Release;Rel_19_20;Rel_21_24;Rel_25_26;Debug_25;Debug_26</Configurations>
 		
 		
 		<EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
@@ -75,11 +75,33 @@
 			</PropertyGroup>
 		</When>-->
 
+		<!--all <When> 			conditions are evaluated in order, and the first matching <When> 				inside a <Choose> 					wins.-->
+		
+					<When Condition="$(Configuration.Contains('25_26'))">
+			<PropertyGroup>
+				<RevitVersion>2026</RevitVersion>
+				<RevitVersionShort>26</RevitVersionShort>
+				<RevitVersions>25_26</RevitVersions>
+				<TargetFramework>net8.0-windows</TargetFramework>
+				<!--da sistemare penso-->
+			</PropertyGroup>
+		</When>
+
 		<When Condition="$(Configuration.Contains('25'))">
 			<PropertyGroup>
 				<RevitVersion>2025</RevitVersion>
 				<RevitVersionShort>25</RevitVersionShort>
 				<RevitVersions>25</RevitVersions>
+				<TargetFramework>net8.0-windows</TargetFramework>
+				<!--da sistemare penso-->
+			</PropertyGroup>
+		</When>
+		
+		<When Condition="$(Configuration.Contains('26'))">
+			<PropertyGroup>
+				<RevitVersion>2026</RevitVersion>
+				<RevitVersionShort>26</RevitVersionShort>
+				<RevitVersions>26</RevitVersions>
 				<TargetFramework>net8.0-windows</TargetFramework>
 				<!--da sistemare penso-->
 			</PropertyGroup>
@@ -113,6 +135,7 @@
 	<!--nuget-->
 	<ItemGroup>
 		<PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
 		<PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitVersion).*" IncludeAssets="build; compile" PrivateAssets="ALL" />
 		<PackageReference Include="System.Diagnostics.DiagnosticSource" Version="8.0.1" />
 		<PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
@@ -134,13 +157,28 @@
 
 		<AppDesignerFolder>Properties</AppDesignerFolder>
 		<!--se metto qualsiasi cosa maggiore di 4.0.0.0 non vanno i wpf!-->
-		<!--<AssemblyVersion>4.0.0.0</AssemblyVersion>-->
+		<AssemblyVersion>4.0.0.0</AssemblyVersion>
 		<!--<AssemblyVersion>4.0.0.1</AssemblyVersion>-->
 		<!--non è più compatibile con le wpf!-->
 		<!--<AssemblyFileVersion>4.0.0.1</AssemblyFileVersion>-->
 		<!--assemblyfileversion va ma non compare nel plugin info-->
 		<!--<InformationalVersion>4.0.0.1</InformationalVersion>-->
 		<!--<FileVersion>4.0.0.1</FileVersion>-->
+		
+		<!--runtime binding; for Revit plugins, must stay 4.0.0.0 (for Revit <2025) or can optionally be 8.0.0.0 (Revit ≥2025). Changing this can break plugin loading.-->
+		<!-- stays fixed -->
+		<!--<AssemblyVersion>4.0.0.0</AssemblyVersion>-->
+		
+		<!-- auto-incremented build/revision -->
+		<!--<AssemblyFileVersion>4.1.0.0</AssemblyFileVersion>-->
+		<!--<FileVersion>4.0.2.0</FileVersion>-->
+		<FileVersion>$(VersioneNumero)</FileVersion>
+		<GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+		<!-- human readable -->
+		<!--<InformationalVersion>4.1.$(GitCommitCount)-$(GitBranchName)</InformationalVersion>-->
+
+
+
 		<Title>P3ductbim</Title>
 		<AssemblyName>P3Ribbon</AssemblyName>
 		<!--fatto a caso guardando vecchio dll-->
@@ -153,6 +191,11 @@
 		<NuGetPackageImportStamp>
 		</NuGetPackageImportStamp>
 		<TargetFrameworkProfile />-->
+
+		<!--<AssemblyVersion>4.0.0.0</AssemblyVersion>
+		<AssemblyFileVersion>4.0.$(GitCommitCount).0</AssemblyFileVersion>
+		<InformationalVersion>4.0.$(GitCommitCount)-$(GitBranchName)</InformationalVersion>-->
+
 	</PropertyGroup>
 
 
@@ -162,7 +205,7 @@
 		<DebugType>full</DebugType>
 		<Optimize>false</Optimize>
 		<OutputPath>bin\Debug\</OutputPath>
-		<DefineConstants>DEBUG;TRACE;REVIT$(RevitVersion);Debug_(RevitVersionShort)</DefineConstants>
+		<DefineConstants>DEBUG;TRACE;REVIT$(RevitVersion);Debug_$(RevitVersionShort)</DefineConstants>
 		<ErrorReport>prompt</ErrorReport>
 		<WarningLevel>4</WarningLevel>
 	</PropertyGroup>
@@ -178,117 +221,12 @@
 		<WarningLevel>4</WarningLevel>
 	</PropertyGroup>
 
-
-	<!--<PropertyGroup Condition=" '$(Configuration)' == 'Rel_19_20 ">
-		<BaseOutputPath>bin\Rel_19_20\</BaseOutputPath>
-		<DefineConstants>$(DefineConstants);Rel_19_20</DefineConstants>
-		<TargetFramework>net47</TargetFramework>
-	</PropertyGroup>
-
-	<PropertyGroup Condition=" '$(Configuration)' == 'Rel_21_24' ">
-		<BaseOutputPath>bin\Rel_21_24\</BaseOutputPath>
-		-->
-	<!-- prima era solo outputhpath senza base -->
-	<!--
-		<DefineConstants>$(DefineConstants);Rel_21_24</DefineConstants>
-		<TargetFramework>net48</TargetFramework>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)' == 'Rel_25'">
-		<BaseOutputPath>bin\Rel_25\</BaseOutputPath>
-		<DefineConstants>$(DefineConstants);Rel_25</DefineConstants>
-		<TargetFramework>net8.0-windows</TargetFramework>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_25|AnyCPU'">
-		<BaseOutputPath>bin\Debug_25\</BaseOutputPath>
-		<DefineConstants>$(DefineConstants);Debug_25</DefineConstants>
-		<TargetFramework>net8.0-windows</TargetFramework>
-	</PropertyGroup>-->
-
 	<!--Open Revit-->
 	<PropertyGroup>
 		<StartAction>Program</StartAction>
 		<!--ho dovuto far sto schifo perchè qua ho 21-24 e debuggo con 24..forse potrei fare un nuovo parametro debugrevitversion-->
-		<StartProgram>E:\Program Files\Autodesk\Revit 20$(RevitVersionShort)\Revit.exe</StartProgram>
+		<StartProgram>C:\Program Files\Autodesk\Revit 20$(RevitVersionShort)\Revit.exe</StartProgram>
 	</PropertyGroup>
-
-
-	<!--4/7/24-->
-	<!--<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-		<BaseOutputPath>bin\Debug\</BaseOutputPath>
-		<DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
-		<TargetFramework>net48</TargetFramework>
-		<Optimize>False</Optimize>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-		<DefineConstants>$(DefineConstants);REL</DefineConstants>
-		<Optimize>False</Optimize>
-	</PropertyGroup>-->
-
-	<!-- 4/7/24 -->
-	<!--<ItemGroup>
-		<Reference Include="RevitAPI" Condition=" '$(Configuration)' == 'Debug'">
-			<HintPath>E:\Program Files\Autodesk\Revit 2021\RevitAPI.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="RevitAPI" Condition=" '$(Configuration)' == 'Rel_25'">
-			<HintPath>E:\Program Files\Autodesk\Revit 2025\RevitAPI.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="RevitAPI" Condition="'$(Configuration)'=='Debug_25'">
-			<HintPath>E:\Program Files\Autodesk\Revit 2025\RevitAPI.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="RevitAPI" Condition=" '$(Configuration)' == 'Rel_21_24'">
-			<HintPath>E:\Program Files\Autodesk\Revit 2021\RevitAPI.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="RevitAPI" Condition=" '$(Configuration)' == 'Rel_19_20'">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>E:\Program Files\Autodesk\Revit 2020\RevitAPI.dll</HintPath>
-			<Private>False</Private>
-		</Reference>-->
-
-	<!-- <Reference Include="RevitAPI"> -->
-	<!-- <HintPath>E:\Program Files\Autodesk\Revit 2021\RevitAPI.dll</HintPath> -->
-	<!-- <Private>False</Private> -->
-	<!-- </Reference> -->
-	<!--<Reference Include="RevitAPIUI" Condition=" '$(Configuration)' == 'Debug'">
-			<HintPath>E:\Program Files\Autodesk\Revit 2021\RevitAPIUI.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="RevitAPIUI" Condition=" '$(Configuration)' == 'Rel_25'">
-			<HintPath>E:\Program Files\Autodesk\Revit 2025\RevitAPIUI.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="RevitAPIUI" Condition="'$(Configuration)'=='Debug_25'">
-			<HintPath>E:\Program Files\Autodesk\Revit 2025\RevitAPIUI.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="RevitAPIUI" Condition=" '$(Configuration)' == 'Rel_21_24'">
-			<HintPath>E:\Program Files\Autodesk\Revit 2021\RevitAPIUI.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="RevitAPIUI" Condition=" '$(Configuration)' == 'Rel_19_20'">
-			<SpecificVersion>False</SpecificVersion>
-			<HintPath>E:\Program Files\Autodesk\Revit 2020\RevitAPIUI.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		-->
-	<!-- <Reference Include="RevitAPIUI"> -->
-	<!--
-		-->
-	<!-- <HintPath>E:\Program Files\Autodesk\Revit 2021\RevitAPIUI.dll</HintPath> -->
-	<!--
-		-->
-	<!-- <Private>False</Private> -->
-	<!--
-		-->
-	<!-- </Reference> -->
-	<!--
-	</ItemGroup>-->
 
 
 	<ItemGroup>
@@ -527,30 +465,76 @@
 			echo TargetDir: $(TargetDir) non va
 			echo tot : $(SolutionDir)$(AssemblyName)\$(OutputPath)\
 
-			::test per debuggare..
-			::if "$(Configuration)" == "Rel_25" (
-			::call "L:\20041_P3 Plugin\0_Digitalizzazione\P3_Addin\WIP\P3Plugin\temp sposta debug_r25.bat"
-			::echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2025.dll"
-			::)
-			
-			::if "$(Configuration)" == "Rel_21_24" (
-			::echo test rel_21_24
-			::echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2021-24.dll"
-			::)
-			
-			::if "$(Configuration)" == "Rel_19_20" (
-			::echo test rel_19_20
-			::echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2019-20.dll"
-			::)
-			
+			REM test per debuggare..
+			REM meglio usare REM sopratutto dentro gli if, i :: ogni tanto non vengono letti
+			REM if "$(Configuration)" == "Rel_25_26_26" (
+			REM call "L:\20041_P3 Plugin\0_Digitalizzazione\P3_Addin\WIP\P3Plugin\temp sposta debug_r25.bat"
+			REM echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2025.dll"
+			REM )
 
-			::if "$(Configuration)" == "Debug_24" (
-			::echo test sono dentro debug
-			::xcopy "$(TargetDir)\" "%Appdata%\Autodesk\Revit\Addins\2024" /s /y /z  /I
-			::xcopy "$(TargetDir)\" "%25Appdata%25\Autodesk\Revit\Addins\2024" /s /y /z  /I
-			::xcopy "\\pLAB\Lavori_Attivi\20041_P3 Plugin\0_Digitalizzazione\P3_Addin\WIP\P3Plugin\CustomAction\P3_InstallerResources\" "%25Appdata%25\Autodesk\Revit\Addins\2024\P3_InstallerResources" /s /y /z /e /i
-			::)
+			REM if "$(Configuration)" == "Rel_21_24" (
+			REM echo test rel_21_24
+			REM echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2021-24.dll"
+			REM )
+
+			REM if "$(Configuration)" == "Rel_19_20" (
+			REM echo test rel_19_20
+			REM echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)\P3Ribbon.dll" "E:\Program Files (x86)\P3ductbim\P3Ribbon_2019-20.dll"
+			REM )
+
+
+			REM if "$(Configuration)" == "Debug_24" (
+			REM echo test sono dentro debug
+			REM xcopy "$(TargetDir)\" "%Appdata%\Autodesk\Revit\Addins\2024" /s /y /z  /I
+			REM xcopy "$(TargetDir)\" "%25Appdata%25\Autodesk\Revit\Addins\2024" /s /y /z  /I
+			REM xcopy "\\pLAB\Lavori_Attivi\20041_P3 Plugin\0_Digitalizzazione\P3_Addin\WIP\P3Plugin\CustomAction\P3_InstallerResources\" "%25Appdata%25\Autodesk\Revit\Addins\2024\P3_InstallerResources" /s /y /z /e /i
+			REM )
+
+			if "$(Configuration)" == "Debug_26" (
+			echo test sono dentro debug
+			echo 2
+			REM echo F|xcopy "$(SolutionDir)$(AssemblyName)\$(OutputPath)\" "%Appdata%\Autodesk\Revit\Addins\2026" /s /y /z  /I
+			echo $(SolutionDir)$(AssemblyName)\$(OutputPath)P3Ribbon.dll
+			echo SE ERRORE 4 APRIRE VS22 COME AMMINISTRATORE
+			echo F|xcopy "$(SolutionDir)$(AssemblyName)\$(OutputPath)P3Ribbon.dll" "C:\Program Files\P3ductbim\P3Ribbon_2025-26.dll" /y /z
+			if %errorlevel%==4 (
+				echo ❌	Error 4:	Access denied or insufficient privileges.	Try running Visual Studio as administrator.
+				exit /b 4
+			) else if not %errorlevel%==0 (
+				echo ⚠️	xcopy failed with error	%errorlevel%.
+				exit /b %errorlevel%
+			) else (
+				echo ✅	File copied successfully.
+			)
+			echo 3
+			REM echo F|xcopy "\\pLAB\Lavori_Attivi\20041_P3 Plugin\0_Digitalizzazione\P3_Addin\WIP\P3Plugin\CustomAction\P3_InstallerResources\" "%Appdata%\Autodesk\Revit\Addins\2026\P3_InstallerResources" /s /y /z /e /i
+			echo 4
+			REM echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)P3Ribbon.dll" "%Appdata%\Autodesk\Revit\Addins\2026"
+			echo 5
+			REM echo F|xcopy /S /Q /Y /F "$(SolutionDir)$(AssemblyName)\$(OutputPath)P3Ribbon.addin" "%Appdata%\Autodesk\Revit\Addins\2026"
+			)
 		</PostBuildEvent>
 
 	</PropertyGroup>
+
+
+	<ItemGroup>
+	  <Reference Update="C:\Users\PLAB-08\.nuget\packages\microsoft.web.webview2\1.0.3537.50\buildTransitive\..\\lib_manual\net5.0-windows10.0.17763.0\Microsoft.Web.WebView2.Wpf.dll">
+	    <Private>False</Private>
+	  </Reference>
+	</ItemGroup>
+
+
+	<ItemGroup>
+	  <Reference Update="C:\Users\PLAB-08\.nuget\packages\microsoft.web.webview2\1.0.3537.50\buildTransitive\..\\lib_manual\netcoreapp3.0\Microsoft.Web.WebView2.Core.dll">
+	    <Private>False</Private>
+	  </Reference>
+	</ItemGroup>
+
+
+	<ItemGroup>
+	  <Reference Update="C:\Users\PLAB-08\.nuget\packages\microsoft.web.webview2\1.0.3537.50\buildTransitive\..\\lib_manual\netcoreapp3.0\Microsoft.Web.WebView2.WinForms.dll">
+	    <Private>False</Private>
+	  </Reference>
+	</ItemGroup>
 </Project>

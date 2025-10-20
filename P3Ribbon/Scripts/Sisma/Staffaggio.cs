@@ -44,7 +44,7 @@ namespace P3Ribbon.Scripts
 			//Controlla se la famiglia delle staffe è caricata, in caso contrario apri la finestra della libreria
 			if (!Supporto.ControllaStaffaPresente())
 			{
-				TaskDialog td = new TaskDialog(Resources.Lang.lang.taskdErrore);
+				Autodesk.Revit.UI.TaskDialog td = new Autodesk.Revit.UI.TaskDialog(Resources.Lang.lang.taskdErrore);
 				td.MainInstruction = Resources.Lang.lang.taskdStaffeNonInserite;
 				td.MainContent = Resources.Lang.lang.taskdStaffeCaricarle;
 				TaskDialogResult result = td.Show();
@@ -74,7 +74,7 @@ namespace P3Ribbon.Scripts
 			{
 				sb_log.AppendLine(Resources.Lang.lang.taskdErrore_NoCanali);
 				//da sistemare con lingua
-				TaskDialog td = new TaskDialog(Resources.Lang.lang.taskdErrore);
+				Autodesk.Revit.UI.TaskDialog td = new Autodesk.Revit.UI.TaskDialog(Resources.Lang.lang.taskdErrore);
 				td.MainInstruction = Resources.Lang.lang.taskdErrore_NoCanali;
 				TaskDialogResult result = td.Show();
 
@@ -91,7 +91,7 @@ namespace P3Ribbon.Scripts
 				if (!AttivaFamiglia(doc)) //spostata 1/3/24 perchè serve transizione, non ricordo se l'avevo spostata fuori
 				{
 					//da sistemare con lingua
-					TaskDialog td_FamAttiva = new TaskDialog(Resources.Lang.lang.taskdErrore);
+					Autodesk.Revit.UI.TaskDialog td_FamAttiva = new Autodesk.Revit.UI.TaskDialog(Resources.Lang.lang.taskdErrore);
 					td_FamAttiva.MainInstruction = Resources.Lang.lang.taskdErrore_AttivazioneFam;
 					//td.MainContent = P3Ribbon.Resources.Lang.lang.taskdStaffeCaricarle;
 					TaskDialogResult result_FamAttiva = td_FamAttiva.Show();
@@ -122,7 +122,7 @@ namespace P3Ribbon.Scripts
 					if (num_staffe_posizionate == 0)
 					{
 						//da sistemare con lingua
-						TaskDialog td_0staffe = new TaskDialog(Resources.Lang.lang.taskdErrore);
+						Autodesk.Revit.UI.TaskDialog td_0staffe = new Autodesk.Revit.UI.TaskDialog(Resources.Lang.lang.taskdErrore);
 						//td.MainInstruction = P3Ribbon.Resources.Lang.lang.taskdStaffeNonInserite;
 						td_0staffe.MainInstruction = Resources.Lang.lang.taskdErrore_NonPosizionati1 +
 							Resources.Lang.lang.taskdErrore_NonPosizionati2;//QUALE VISTA??
@@ -134,7 +134,7 @@ namespace P3Ribbon.Scripts
 
 				//--------------FINE?
 
-				TaskDialog td_fine = new TaskDialog(Resources.Lang.lang.taskdP3StaffCan)
+				Autodesk.Revit.UI.TaskDialog td_fine = new Autodesk.Revit.UI.TaskDialog(Resources.Lang.lang.taskdP3StaffCan)
 				{
 					MainInstruction = $"{Resources.Lang.lang.log_Staffaggio_Output1} : {num_staffe_posizionate} {Environment.NewLine} " +
 	 $"{Environment.NewLine}{Resources.Lang.lang.log_Staffaggio_Output2}"
@@ -189,7 +189,7 @@ namespace P3Ribbon.Scripts
 		{
 			string a1 = P3Ribbon.Resources.Lang.lang.taskdSelezTuttiCondotti;
 			string b1 = P3Ribbon.Resources.Lang.lang.taskdSelezCondottiManual;
-			TaskDialog td = new TaskDialog(P3Ribbon.Resources.Lang.lang.taskdP3StaffCan)
+			Autodesk.Revit.UI.TaskDialog td = new Autodesk.Revit.UI.TaskDialog(P3Ribbon.Resources.Lang.lang.taskdP3StaffCan)
 			{
 				MainInstruction = P3Ribbon.Resources.Lang.lang.taskdSelezionareMod
 			};
@@ -263,10 +263,20 @@ namespace P3Ribbon.Scripts
 		{
 			public bool AllowElement(Element element)
 			{
+				//tutto sto casino per debuggare se no ha problemi con null vari
+				if (element == null)
+					return false;
+				if (element.Category == null)
+					return false;
+				Category ductCategory = Supporto.doc.Settings.Categories.get_Item(BuiltInCategory.OST_DuctCurves);
+				if (ductCategory == null)
+					return false;
+				if (Supporto.exIntegerValue(element.Category.Id) == Supporto.exIntegerValue(ductCategory.Id))
+					return true;
 				//if (element.get_Parameter(BuiltInParameter.RBS_CURVE_HEIGHT_PARAM) is null)
 				//	return false;
-				if (Supporto.exIntegerValue(element.Category.Id) == Supporto.exIntegerValue(Supporto.doc.Settings.Categories.get_Item(BuiltInCategory.OST_DuctCurves).Id))
-					return true;
+				//if (Supporto.exIntegerValue(element.Category.Id) == Supporto.exIntegerValue(Supporto.doc.Settings.Categories.get_Item(BuiltInCategory.OST_DuctCurves).Id))
+				//	return true;
 				//return false; //ho rigirato
 				//controllare anche cosa succede per quando si selezionano tutti i canali, e provare ad uniformare, lì avevamo usato questo:
 				//oppure "ripulire la lista" dopo la selezione?
@@ -401,7 +411,7 @@ namespace P3Ribbon.Scripts
 		public Element el;
 		public ElementId Id;
 
-#if (Rel_25 || Rel_21_24 || DEBUG || Debug_25)
+#if (Rel_25_26 || Rel_21_24 || DEBUG || Debug_25)
 		//2 è l altezza massima?? da controllare!
 		public static double AltezzaStaffaggio { get; set; } = UnitUtils.ConvertToInternalUnits(2, UnitTypeId.Meters);
 #else

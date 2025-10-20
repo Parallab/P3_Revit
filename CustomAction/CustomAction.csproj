@@ -12,7 +12,7 @@
 		<UseWindowsForms>true</UseWindowsForms>
 		<UseWPF>true</UseWPF>
 		<ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
-		<Configurations>Release;Rel_19_20;Rel_21_24;Rel_25</Configurations>
+		<Configurations>Release;Rel_19_20;Rel_21_24;Rel_25_26;Debug_26</Configurations>
 		<PlatformTarget>x64</PlatformTarget>
 		<WixCATargetsImported>true</WixCATargetsImported>
 		<Platforms>AnyCPU;x64</Platforms>
@@ -39,50 +39,17 @@
 		<DefineConstants>Rel_21_24</DefineConstants>
 	</PropertyGroup>
 	
-	<PropertyGroup Condition="'$(Configuration)' == 'Rel_25'">
-		<OutputPath>bin\Rel_25</OutputPath>
-		<DefineConstants>Rel_25</DefineConstants>
+	<PropertyGroup Condition="'$(Configuration)' == 'Rel_25_26'">
+		<OutputPath>bin\Rel_25_26</OutputPath>
+		<DefineConstants>Rel_25_26</DefineConstants>
 	</PropertyGroup>
 	
 	<ItemGroup>
 		<Content Include="CustomAction.config">
 			<SubType>Designer</SubType>
 		</Content>
-	<!--ma servono qnahce qua? sono già dentro a wix-->
-		<!--<Resource Include="P3_InstallerResources\P3_ParamCondivisi.txt">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Resource>
-		<Resource Include="P3_InstallerResources\P3_TabelleDiPredimensionamento.txt">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Resource>-->
 	</ItemGroup>
-	
-		<!--ma servono qnahce qua? sono già dentro a wix-->
-	
-	<!--<ItemGroup>
-		<Resource Include="P3_InstallerResources\P3 - Duct system template19.rte">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Resource>
-		<Resource Include="P3_InstallerResources\P3 - Duct system template20.rte">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Resource>
-		<Resource Include="P3_InstallerResources\P3 - Duct system template21.rte">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Resource>
-	</ItemGroup>-->
-	
-	<!--<ItemGroup>
-		<Resource Include="P3_InstallerResources\P3 - Duct system template22.rte">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Resource>
-		<Resource Include="P3_InstallerResources\P3 - Duct system template23.rte">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Resource>
-		<Resource Include="P3_InstallerResources\P3 - Duct system template24.rte">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Resource>
-	</ItemGroup>-->
-	
+
 	
 	<ItemGroup>
 		<PackageReference Include="Microsoft.CSharp" Version="4.7.0" />

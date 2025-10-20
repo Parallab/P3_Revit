@@ -1,0 +1,8 @@
+﻿<Project>
+	<PropertyGroup>
+		<!-- Shared version info -->
+		<VersioneNumero>4.0.2.1</VersioneNumero>
+		<!--<ProductName>P3ductbim</ProductName>
+		<UpgradeCode>0172C0FB-2D98-4745-9A73-C96990538A79</UpgradeCode>-->
+	</PropertyGroup>
+</Project>

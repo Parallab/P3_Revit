@@ -193,7 +193,7 @@ namespace P3Ribbon.Scripts
 
 		//		public object ParseParameterGroupOrGroupTypeId(string input)
 		//		{
-		//#if (Rel_25)
+		//#if (Rel_25_26)
 		//			return ParseStaticType(typeof(GroupTypeId), input);
 		//#else
 		//        return ParseStaticType(typeof(BuiltInParameterGroup), input);
@@ -227,7 +227,7 @@ namespace P3Ribbon.Scripts
 
 		public static object BuiltInParameterGroup_OR_GroupTypeId_Converti(BuiltInParameterGroup_OR_GroupTypeId nome)
 		{
-#if (Rel_25 || Debug_25)
+#if (Rel_25_26 || Debug_25 || Debug_26)
 			switch (nome)
 			{
 				case BuiltInParameterGroup_OR_GroupTypeId.AREA:
@@ -254,7 +254,7 @@ namespace P3Ribbon.Scripts
 		public static void AggiungiParametroProgetto(Document _doc, ExternalDefinition _extdef, InstanceBinding _newIB, BuiltInParameterGroup_OR_GroupTypeId gruppo) //<T> T gruppo 
 		{
 			//ho messo _doc perchè lo stesso metodo è usato su migra area isolamento, da testare se si può allinear etutto a supporto.doc
-#if (Rel_25 || Debug_25)
+#if (Rel_25_26 || Debug_25 || Debug_26)
 			ForgeTypeId gruppo_forge = (ForgeTypeId)BuiltInParameterGroup_OR_GroupTypeId_Converti(gruppo);
 			_doc.ParameterBindings.Insert(_extdef, _newIB, gruppo_forge);
 #else
@@ -516,7 +516,7 @@ namespace P3Ribbon.Scripts
 		public static double ConvertiInterne2cm(double interne)
 		{
 			double cm = 0;
-#if (Rel_25 || Rel_21_24 || DEBUG || Debug_25)
+#if (Rel_25_26 || Rel_21_24 || DEBUG || Debug_25)
 
 			cm = UnitUtils.ConvertFromInternalUnits(interne, UnitTypeId.Centimeters);
 #else

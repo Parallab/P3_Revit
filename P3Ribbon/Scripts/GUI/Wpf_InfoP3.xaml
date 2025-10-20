@@ -3,6 +3,7 @@
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+			 xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
 			 xmlns:local="clr-namespace:P3Ribbon.Scripts.GUI"
 			 mc:Ignorable="d" Width="875.5" MaxHeight="450" MaxWidth="700" MinHeight="450" MinWidth="866" Height="400.5">
 	<!--su Rel_25 dà problemi...probo a fare una modifica casuale, come questo commento, salvo e chiudo-->
@@ -11,9 +12,22 @@
 			<RowDefinition Height="111*"/>
 			<RowDefinition Height="308*"/>
 		</Grid.RowDefinitions>
-		<WebBrowser Height="350" VerticalAlignment="Top" Width="525" Margin="331,34,-15,0" MaxHeight="350" MinHeight="350" MaxWidth="550" MinWidth="550"
-		 Source="https://www.google.it/maps/place/P3+srl/@45.4627018,11.7720038,17z/data=!3m1!4b1!4m5!3m4!1s0x477ed718eafe32e1:0x6b2acaf9f8ad15bc!8m2!3d45.4627018!4d11.7741925?hl=it" Grid.RowSpan="2" HorizontalAlignment="Left"/>
-		<TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="P3ductualBIM" VerticalAlignment="Top" Margin="10,15,0,0" Width="269" FontFamily="Arial" FontWeight="Bold" Height="14"/>
+		<wv2:WebView2 
+			x:Name="webView" 
+			Height="350" 
+			VerticalAlignment="Top" 
+			Width="525" 
+			Margin="331,34,0,0" 
+			MaxHeight="350" 
+			MinHeight="350" 
+			MaxWidth="550" 
+			MinWidth="550"
+			
+			Grid.RowSpan="2" HorizontalAlignment="Left"/>
+		<!--Source="about:blank"-->
+		<!--Menu: Tools → NuGet Package Manager → Package Manager Console
+		Install-Package Microsoft.Web.WebView2-->
+		<TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="P3ductalBIM" VerticalAlignment="Top" Margin="10,15,0,0" Width="269" FontFamily="Arial" FontWeight="Bold" Height="14"/>
 		<Rectangle Fill="#3BB5CAFF" HorizontalAlignment="Left" Height="350" Margin="10,34,0,0" Stroke="Black" VerticalAlignment="Top" Width="316" Grid.RowSpan="2"/>
 		<TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" VerticalAlignment="Center" Margin="15,45,0,45" Width="143" Height="22" FontFamily="Arial" FontSize="11" TextAlignment="Justify" Text="Versione plugin:"></TextBlock>
 		<TextBox x:Name="tb_Versione"  TextWrapping="Wrap" Text=" " Margin="129,41,550,50"/>

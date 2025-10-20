@@ -3,13 +3,19 @@
 	<!--<?define Vers=$(var.P3Ribbon.AssemblyVersion)?>-->
 
 
+
+
+
+
+	
+	
 	<!--provo ad aumentare il productid mantenendo upgradecode...ma ho dei seri dubbi a riguardo-->
 	<!--provo anche a cambiare upgradecode per ciascuna realase-->
 	<!--e difatti se cambio productcode aggiunge una nuova riga..-->
-	<?if $(var.Configuration) = Rel_25 ?>
-	<?define ProductName = "P3ductbim 2025" ?>
+	<?if $(var.Configuration) = Rel_25_26 ?>
+	<?define ProductName = "P3ductbim 2025-26" ?>
 	<!--4.0.0.0-->
-	<?define ProductId = "854B3026-E06C-499F-ACE8-5CFC7175D6BE" ?>
+	<!--<?define ProductId = "854B3026-E06C-499F-ACE8-5CFC7175D6BE" ?>-->
 	<!--4.0.1.0 test-->
 	<!--<?define ProductId = "854B3026-E06C-499F-ACE8-5CFC7175D6BF" ?>-->
 	<!--<?define UpgradeCode = "0172C0FB-2D98-4745-9A73-C96990538A79" ?>-->
@@ -17,15 +23,15 @@
 	<?elseif $(var.Configuration) = Rel_21_24 ?>
 	<?define ProductName = "P3ductbim 2021-24" ?>
 	<!--4.0.0.0-->
-	<?define ProductId = "437FA977-96B5-4E68-94D9-561A58694446" ?>
+	<!--<?define ProductId = "437FA977-96B5-4E68-94D9-561A58694446" ?>-->
 	<!--4.0.1.0 test-->
 	<!--<?define ProductId = "437FA977-96B5-4E68-94D9-561A58694447" ?>-->
-	<?define UpgradeCode = "0172C0FB-2D98-4745-9A73-C96990538A80" ?>
+	<!--<?define UpgradeCode = "0172C0FB-2D98-4745-9A73-C96990538A80" ?>-->
 
 	<?elseif $(var.Configuration) = Rel_19_20?>
 	<?define ProductName = "P3ductbim 2019-20" ?>
 	<!--4.0.0.0-->
-	<?define ProductId = "C6E65699-06A1-49D3-B1B6-800E53F68BD2" ?>
+	<!--<?define ProductId = "C6E65699-06A1-49D3-B1B6-800E53F68BD2" ?>-->
 	<!--4.0.1.0 test-->
 	<!--<?define ProductId = "C6E65699-06A1-49D3-B1B6-800E53F68BD3" ?>-->
 	<!--<?define UpgradeCode = "0172C0FB-2D98-4745-9A73-C96990538A81" ?>-->
@@ -37,10 +43,13 @@
 	provo a togliere name per impostarlo dentro configurtaion, cambio anche l id che prima era generato random e forse faceva casino su installazioni applicazioni-->
 	<!--potrei usare la versione del dll di p3ribbon ma dovrei esportarlo in txt e rimportalo...casino-->
 
-
+	
+	<!--AGGIORANRE A MANO VERSIONE-->
+<!--upgrade non deve cambiare-->
+	<!--product invece deve cambiare tra versioni aggironae-->
 	<Package Name="$(var.ProductName)"
 					 Language="1033"
-					 Version="4.0.1.0"
+					 Version="$(var.ProductVersion)"
 					 Manufacturer="P3"
 					 InstallerVersion="500"
 					 UpgradeCode="0172C0FB-2D98-4745-9A73-C96990538A79"
@@ -59,9 +68,7 @@
 		AllowDowngrades="no"
 		DowngradeErrorMessage="A newer version of [ProductName] is already installed."
 		IgnoreRemoveFailure="yes"
-		AllowSameVersionUpgrades ="no"/> 
-		<!--ho provaito sia yues che no e non cambia niente, chiede sempre di disintallare-->
-		
+		AllowSameVersionUpgrades ="yes"/> 
 	<MediaTemplate EmbedCab="yes" />
 
 
@@ -96,8 +103,9 @@
 				<Directory Id="AutodekRevit" Name="Revit">
 					<Directory Id="AutodekRevitAddin" Name="Addins">
 
-						<?if $(var.Configuration) = Rel_25?>
-						<Directory Id="Addins2024" Name="2025" />
+						<?if $(var.Configuration) = Rel_25_26?>
+						<Directory Id="Addins2026" Name="2026" />
+						<Directory Id="Addins2025" Name="2025" />
 
 						<?elseif $(var.Configuration) = Rel_21_24?>
 						<Directory Id="Addins2024" Name="2024" />
@@ -161,9 +169,9 @@ In WiX (.wxs) files, conditional compilation directives such as <?if ... ?>, <?e
 		-->
 			<!--volevo prvoare a fare tutto nella stessa cartella ma dovrei poi sistemare anche la custom action, 
 			sarebbe stato piu bello anche per copiare le risorse en-->
-			<?if $(var.Configuration) = Rel_25?>
-			<Component Id="P3Ribbon_2025.dll" Guid="22da2d52-24a9-429a-813e-c084b3ec5a5b" Directory="INSTALLFOLDER">
-				<File Id="P3Ribbon_2025.dll" Name="P3Ribbon_2025.dll" Source="$(var.P3Ribbon_TargetDir)P3Ribbon.dll" KeyPath="yes" />
+			<?if $(var.Configuration) = Rel_25_26?>
+			<Component Id="P3Ribbon_2025_26.dll" Guid="22da2d52-24a9-429a-813e-c084b3ec5a5b" Directory="INSTALLFOLDER">
+				<File Id="P3Ribbon_2025_26.dll" Name="P3Ribbon_2025-26.dll" Source="$(var.P3Ribbon_TargetDir)P3Ribbon.dll" KeyPath="yes" />
 			</Component>
 
 			<?elseif $(var.Configuration) = Rel_21_24 Or $(var.Configuration) = Debug?>
@@ -177,20 +185,24 @@ In WiX (.wxs) files, conditional compilation directives such as <?if ... ?>, <?e
 			</Component>
 
 			<?endif?>
-			<!--3/7/24 ho tirato fuori queto e aggiunto sopra rel_25-->
+			
 			<Component Id="P3Ribbon.resources.dll" Guid="731CD8B3-B2C3-4E0E-AE96-E72523B4B26D" Directory="en">
 				<File Id="P3Ribbon.resources.dll" Name="P3Ribbon.resources.dll" Source="$(var.P3Ribbon_TargetDir)\en\P3Ribbon.resources.dll" KeyPath="yes" />
 			</Component>
-			<!--2024 04 05 forse risolto-->
 		</ComponentGroup>
 	</Fragment>
 
 	<Fragment>
+		<!--si potrebbe fare in automatico con compoenentgroupref e heat-->
 		<ComponentGroup Id="ApplicationProgramsFolder_files">
-			<?if $(var.Configuration) = Rel_25?>
+			<?if $(var.Configuration) = Rel_25_26?>
 			<!--ho dovuto inserire ..\..\ per togleire bin\rel_21_24 ecc, modo becero ma veloce x vs22-->
+			<!--tools | create guid-->
 			<Component Id="P3_InstallerResources_P3___Duct_system_template25.rte" Guid="97D508E9-07A4-40AD-8FCC-5A03675B3FFD" Directory="P3_InstallerResources">
 				<File Id="P3_InstallerResources_P3___Duct_system_template25.rte" Name="P3 - Duct system template25.rte" Source="$(var.CustomAction.TargetDir)..\..\P3_InstallerResources\P3 - Duct system template25.rte" KeyPath="yes" />
+			</Component>
+			<Component Id="P3_InstallerResources_P3___Duct_system_template26.rte" Guid="981B584A-BBB1-416F-B2B6-94D97E2F9775" Directory="P3_InstallerResources">
+				<File Id="P3_InstallerResources_P3___Duct_system_template26.rte" Name="P3 - Duct system template26.rte" Source="$(var.CustomAction.TargetDir)..\..\P3_InstallerResources\P3 - Duct system template26.rte" KeyPath="yes" />
 			</Component>
 
 			<?elseif $(var.Configuration) = Rel_21_24 Or $(var.Configuration) = Debug?>
@@ -222,10 +234,12 @@ In WiX (.wxs) files, conditional compilation directives such as <?if ... ?>, <?e
 
 			<Component Id="P3_InstallerResources_P3_ParamCondivisi.txt.txt" Guid="DF6A1CCB-C998-4A3A-9440-6DAB552CCEEB" Directory="P3_InstallerResources">
 				<File Id="P3_InstallerResources_P3_ParamCondivisi.txt.txt" Name="P3_ParamCondivisi.txt" Source="$(var.CustomAction.TargetDir)..\..\P3_InstallerResources\P3_ParamCondivisi.txt" KeyPath="yes" />
-
 			</Component>
 			<Component Id="P3_InstallerResources_P3_TabelleDiPredimensionamento.txt" Guid="F30E76D8-BC80-4DEA-A6CB-42AC1939D145" Directory="P3_InstallerResources">
 				<File Id="P3_InstallerResources_P3_TabelleDiPredimensionamento.txt" Name="P3_TabelleDiPredimensionamento.txt" Source="$(var.CustomAction.TargetDir)..\..\P3_InstallerResources\P3_TabelleDiPredimensionamento.txt" KeyPath="yes" />
+			</Component>
+			<Component Id="P3_InstallerResources_map.html" Guid="6FA7156B-5249-48FC-83F3-A649D0E7F244" Directory="P3_InstallerResources">
+				<File Id="P3_InstallerResources_map" Name="map.html" Source="$(var.CustomAction.TargetDir)..\..\P3_InstallerResources\map.html" KeyPath="yes" />
 			</Component>
 		</ComponentGroup>
 	</Fragment>

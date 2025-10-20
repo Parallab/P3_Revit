@@ -3,9 +3,13 @@
     "DEBUG_OLD_GUARDA_CSPROJ_USER": {
       "commandName": "Project"
     },
-    "DEBUG_NEW_BRUTTO": {
+    "DEBUG_NEW_BRUTTO_25": {
       "commandName": "Executable",
-      "executablePath": "E:\\Program Files\\Autodesk\\Revit 2024\\Revit.exe"
+      "executablePath": "C:\\Program Files\\Autodesk\\Revit 2025\\Revit.exe"
+    },
+    "DEBUG_NEW_BRUTTO_26": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\Revit 2026\\Revit.exe"
     }
   }
 }

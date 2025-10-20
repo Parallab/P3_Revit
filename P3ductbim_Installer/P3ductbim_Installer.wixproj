@@ -1,7 +1,7 @@
 ﻿<Project Sdk="WixToolset.Sdk/5.0.0">
-	<!--prima non era specificato l sdk-->
-	<!--Sdk="WixToolset.Sdk/5.0.0"-->
-	<!--<PropertyGroup Condition=" '$(Configuration)' == 'Rel_19_20' ">
+  <!--prima non era specificato l sdk-->
+  <!--Sdk="WixToolset.Sdk/5.0.0"-->
+  <!--<PropertyGroup Condition=" '$(Configuration)' == 'Rel_19_20' ">
 		<OutputPath>bin\2020\</OutputPath>
 		<DefineConstants>Configuration=Rel_19_20</DefineConstants>
 	</PropertyGroup>
@@ -9,99 +9,61 @@
 		<OutputPath>bin\2021\</OutputPath>
 		<DefineConstants>Configuration=Rel_21_24</DefineConstants>
 	</PropertyGroup>-->
+  <PropertyGroup>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Configurations>Debug;Rel_19_20;Rel_21_24;Rel_25_26</Configurations>
+    <!--<PlatformTarget>x86</PlatformTarget>-->
+    <!--provo a rimettere x86 per problemi con product.wxs per la destinazione dei file (program files 86?)-->
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <OutputPath>bin\2021\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Rel_19_20' ">
+    <OutputPath>OUTPUT</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Rel_21_24' ">
+    <OutputPath>OUTPUT</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Rel_25_26' ">
+    <OutputPath>OUTPUT</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <WixCATargetsImported>true</WixCATargetsImported>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="P3ductbim_Installer.wax" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PostBuildRename.bat" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CustomAction\CustomAction.csproj" />
+    <ProjectReference Include="..\P3Ribbon\P3Ribbon.csproj" />
+  </ItemGroup>
+
+	<!--questo mi serve per product.wxs , devo generare prodcutcodeid nuovo per ogni release per ogni versione, mentre upgradecode rimane uguale-->
+	<!--devo far sta schifezza per passare il guid a product.wxs-->
 	<PropertyGroup>
-		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-		<Configurations>Debug;Rel_19_20;Rel_21_24;Rel_25</Configurations>
-		<!--<PlatformTarget>x86</PlatformTarget>-->
-		<!--provo a rimettere x86 per problemi con product.wxs per la destinazione dei file (program files 86?)-->
-		<PlatformTarget>x64</PlatformTarget>
+		<!-- Generate a new ProductCode per build -->
+		<ProductCodeGuid>$([System.Guid]::NewGuid())</ProductCodeGuid>
+
+		<!-- Pass constants to WiX -->
+		<DefineConstants>
+			ProductVersion=$(VersioneNumero);
+			ProductId=$(ProductCodeGuid);
+			ProductName=$(ProductName);
+			UpgradeCode=0172C0FB-2D98-4745-9A73-C96990538A79
+		</DefineConstants>
 	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
-		<!--<DefineConstants>Configuration=DEBUG</DefineConstants>-->
-		<OutputPath>bin\2021\</OutputPath>
-		<!--<Platforms>x86;x64</Platforms>-->
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)' == 'Rel_19_20' ">
-		<!--<OutputPath>bin\Rel_19_20\</OutputPath>-->
-		<OutputPath>OUTPUT</OutputPath>
-	</PropertyGroup>
-	<!--<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Rel_19_20|x86' ">
-		<OutputPath>bin\Rel_19_20\</OutputPath>
-		<VerboseOutput>True</VerboseOutput>
-	</PropertyGroup>-->
-	<PropertyGroup Condition=" '$(Configuration)' == 'Rel_21_24' ">
-		<!--<OutputPath>bin\Rel_21_24\</OutputPath>-->
-		<OutputPath>OUTPUT</OutputPath>
-	</PropertyGroup>
-	<!--<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Rel_21_24|x86' ">
-		<OutputPath>bin\Rel_21_24\</OutputPath>
-	</PropertyGroup>-->
-	<!-- 2024/07/03 -->
-	<PropertyGroup Condition=" '$(Configuration)' == 'Rel_25' ">
-		<!--<OutputPath>bin\Rel_25\</OutputPath>-->
-		<OutputPath>OUTPUT</OutputPath>
-	</PropertyGroup>
-	<!--<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Rel_25|x86' ">
-		<OutputPath>bin\Rel_25\</OutputPath>
-	</PropertyGroup>-->
-	<PropertyGroup>
-		<WixCATargetsImported>true</WixCATargetsImported>
-	</PropertyGroup>
-	<!--2024/4/8 ho cambiato i nomi configuration..
 	
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
-		<OutputPath>bin\$(Configuration)\</OutputPath>
-		<IntermediateOutputPath>obj\$(Configuration)\</IntermediateOutputPath>
-		<DefineConstants>Debug</DefineConstants>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
-		<OutputPath>bin\$(Configuration)\</OutputPath>
-		<IntermediateOutputPath>obj\$(Configuration)\</IntermediateOutputPath>
-		<DefineConstants>RELASE2022</DefineConstants>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == '2021|x86' ">
-		<OutputPath>bin\2021\</OutputPath>
-		<IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
-		<DefineConstants>RELEASE2021</DefineConstants>
-		<WixVariables>RELEASE2021</WixVariables>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == '2021|AnyCPU' ">
-		<OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
-		<IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == '2021|AnyCPU' ">
-		<OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
-		<IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == '2020|x86' ">
-		<OutputPath>bin\2020\</OutputPath>
-		<IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
-		<DefineConstants>RELEASE2020</DefineConstants>
-		<SuppressAllWarnings>False</SuppressAllWarnings>
-		<Pedantic>True</Pedantic>
-		<WixVariables>RELEASE2020</WixVariables>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == '2020|AnyCPU' ">
-		<OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
-		<IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == '2020|Any CPU' ">
-		<OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
-		<IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
-	</PropertyGroup>-->
-	<ItemGroup>
-		<Content Include="P3ductbim_Installer.wax" />
-	</ItemGroup>
-	<ItemGroup>
-		<PackageReference Include="WixToolset.UI.wixext" Version="5.0.1" />
-	</ItemGroup>
-	<ItemGroup>
-		<ProjectReference Include="..\CustomAction\CustomAction.csproj" />
-		<ProjectReference Include="..\P3Ribbon\P3Ribbon.csproj" />
-	</ItemGroup>
-	<!--<Import Project="$(MSBuildExtensionsPath32)\Microsoft\WiX\v3.x\Wix.targets" Condition=" '$(WixTargetsPath)' == '' AND Exists('$(MSBuildExtensionsPath32)\Microsoft\WiX\v3.x\Wix.targets') " />-->
-	<Import Project="$(MSBuildExtensionsPath32)\Microsoft\WiX\v5.x\Wix.targets" Condition=" '$(WixTargetsPath)' == '' AND Exists('$(MSBuildExtensionsPath32)\Microsoft\WiX\v5.x\Wix.targets') " />
-	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="if &quot;$(ConfigurationName)&quot; == &quot;Rel_19_20&quot; (&#xA;    if exist &quot;$(TargetDir)$(TargetName)_2019-20.msi&quot; (&#xA;        del &quot;$(TargetDir)$(TargetName)_2019-20.msi&quot;&#xA;    )&#xA;    ren &quot;$(TargetDir)$(TargetName).msi&quot; &quot;$(TargetName)_2019-20.msi&quot;&#xA;) else if &quot;$(ConfigurationName)&quot; == &quot;Rel_21_24&quot; (&#xA;    if exist &quot;$(TargetDir)$(TargetName)_2021-24.msi&quot; (&#xA;        del &quot;$(TargetDir)$(TargetName)_2021-24.msi&quot;&#xA;    )&#xA;    ren &quot;$(TargetDir)$(TargetName).msi&quot; &quot;$(TargetName)_2021-24.msi&quot;&#xA;) else if &quot;$(ConfigurationName)&quot; == &quot;Rel_25&quot; (&#xA;    if exist &quot;$(TargetDir)$(TargetName)_2025.msi&quot; (&#xA;        del &quot;$(TargetDir)$(TargetName)_2025.msi&quot;&#xA;    )&#xA;    ren &quot;$(TargetDir)$(TargetName).msi&quot; &quot;$(TargetName)_2025.msi&quot;&#xA;)" />
-	</Target>
+  <!--<Import Project="$(MSBuildExtensionsPath32)\Microsoft\WiX\v3.x\Wix.targets" Condition=" '$(WixTargetsPath)' == '' AND Exists('$(MSBuildExtensionsPath32)\Microsoft\WiX\v3.x\Wix.targets') " />-->
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\WiX\v5.x\Wix.targets" Condition=" '$(WixTargetsPath)' == '' AND Exists('$(MSBuildExtensionsPath32)\Microsoft\WiX\v5.x\Wix.targets') " />
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <!--<Exec Command="if &quot;$(ConfigurationName)&quot; == &quot;Rel_19_20&quot; (&#xA;    if exist &quot;$(TargetDir)$(TargetName)_2019-20.msi&quot; (&#xA;        del &quot;$(TargetDir)$(TargetName)_2019-20.msi&quot;&#xA;    )&#xA;    ren &quot;$(TargetDir)$(TargetName).msi&quot; &quot;$(TargetName)_2019-20.msi&quot;&#xA;) else if &quot;$(ConfigurationName)&quot; == &quot;Rel_21_24&quot; (&#xA;    if exist &quot;$(TargetDir)$(TargetName)_2021-24.msi&quot; (&#xA;        del &quot;$(TargetDir)$(TargetName)_2021-24.msi&quot;&#xA;    )&#xA;    ren &quot;$(TargetDir)$(TargetName).msi&quot; &quot;$(TargetName)_2021-24.msi&quot;&#xA;) else if &quot;$(ConfigurationName)&quot; == &quot;Rel_25&quot; (&#xA;    if exist &quot;$(TargetDir)$(TargetName)_2025.msi&quot; (&#xA;        del &quot;$(TargetDir)$(TargetName)_2025.msi&quot;&#xA;    )&#xA;    ren &quot;$(TargetDir)$(TargetName).msi&quot; &quot;$(TargetName)_2025.msi&quot;&#xA;)" />-->
+		<!--non si legge niente, lo faccio partire da file-->
+		<Exec Command="&quot;$(ProjectDir)PostBuildRename.bat&quot; &quot;$(TargetDir)&quot; &quot;$(TargetName)&quot; &quot;$(ConfigurationName)&quot;" /></Target>
 </Project>

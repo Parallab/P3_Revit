@@ -34,12 +34,17 @@ namespace P3Ribbon.Scripts
 
 
 			Scripts.GUI.Wpf_InfoP3 wpf = new Scripts.GUI.Wpf_InfoP3();
+
 			using (wpf)
 			{
 				wpf.tb_Dimensione.Text = ((((double)oFileInfo.Length) / 1024) / 1024).ToString("0.00") + " MB";
 				wpf.tb_PercorsoCartella.Text = oFileInfo.DirectoryName;
-				//wpf.tb_Versione.Text = fileVersionInfo.FileVersion; //questo punta ad assemblyversion che su vs22 mi blocca i wpf..
-				wpf.tb_Versione.Text = fileVersionInfo.ProductVersion + " - 4.0.1.0"; //questo punta ad assemblyversion che su vs22 mi blocca i wpf..
+
+				//NON VA NIENTE QUA..
+				//wpf.tb_Versione.Text = $"{fileVersionInfo.FileVersion} test {fileVersionInfo.ProductVersion} {fileVersionInfo.FileMajorPart} {fileVersionInfo.FileMinorPart} {fileVersionInfo.ProductMajorPart} {fileVersionInfo.ProductMinorPart}";
+
+				wpf.tb_Versione.Text = fileVersionInfo.FileVersion;// + " test " + fileVersionInfo.ProductVersion; //questo punta ad assemblyversion che su vs22 mi blocca i wpf..
+				//wpf.tb_Versione.Text = fileVersionInfo.ProductVersion + " - 4.0.2.0"; //questo punta ad assemblyversion che su vs22 mi blocca i wpf..
 				//METTO A MANO XK DA QUANDO SON PASSATO A VS22 NON RIESCO A CAMBIARE VERSIONE DLL...RIMANE 0 0 0 0
 				wpf.ShowDialog();
 
